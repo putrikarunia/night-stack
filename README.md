@@ -8,13 +8,30 @@ By Putri Karunia ([@putrikarunian](https://x.com/putrikarunian)), founder of [@l
 
 ## Install
 
+**1. Get Lunagraph.** Download it from [lunagraph.com/download](https://lunagraph.com/download) and open it. Its chat runs on the agent you already pay for: Claude Code, Codex, Cursor or OpenCode.
+
+**2. Add the skills.** In your terminal, run:
+
 ```
-npx skills add putrikarunia/night-stack
+npx skills add putrikarunia/night-stack -g
 ```
 
-Then open a chat in Lunagraph and ask for something. The skills are written for the Lunagraph canvas.
+When it asks which agents, pick the one you use in Lunagraph. `-g` adds the skills for every project.
+
+**3. Turn it on.** Open a project in Lunagraph, start a chat and say "night mode on".
 
 ## Skills
+
+### night-mode
+
+Say "night mode on", and your agent works the way I do until you say "night mode off":
+
+- Answers with a shape go on the canvas, not in a wall of text.
+- When a direction isn't right after a round or two, it lays out three to five side by side.
+- It never edits a version you liked. It copies it and changes the copy.
+- It looks at every frame before showing it.
+- Plain words, and the person first.
+- When it works on its own, it keeps going, then hands off with one map: what changed, what to review and what's still open.
 
 ### show-dont-tell
 
