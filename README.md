@@ -45,6 +45,17 @@ When the answer has a shape, your agent shows the shape. Short answers stay in c
 | **Structure → a diagram** | **Options → directions side by side** |
 | ![Structure](skills/show-dont-tell/references/structure.png) | ![Options](skills/show-dont-tell/references/options.png) |
 
+### present
+
+When the work is done, your agent builds one map you can take in, and show to others, in under 10 minutes. It asks who it's for first:
+
+- **For you: what changed.** One section per screen, in the order you'd click through, each note with a line to the exact spot it changed. A polish pass shows before and after, side by side.
+- **For your team or client: why it's like this.** Each step as the reference had it, as the alternative had it, and as yours has it, with one plain line on why.
+
+![What changed, pinned to the spot](skills/show-dont-tell/references/handoff.png)
+
+App screens are real screenshots, so the map stays light, and the notes stay editable on the canvas. The reply in chat is a few lines: the map, one link per version, the PR, and what to review.
+
 More skills are on the way.
 
 ## License
