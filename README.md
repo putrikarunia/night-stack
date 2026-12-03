@@ -29,7 +29,10 @@ Say "night mode on", and your agent works the way I do until you say "night mode
 - Answers with a shape go on the canvas, not in a wall of text.
 - When a direction isn't right after a round or two, it lays out three to five side by side.
 - It never edits a version you liked. It copies it and changes the copy.
-- It looks at every frame before showing it.
+- When you reject a direction, it drops it for good.
+- It builds effects for real instead of faking them with shortcuts.
+- It stays in its own frame when several chats share a canvas, and acts on the work in focus when you say "this".
+- It looks at every frame (and key frames of motion) before showing it.
 - Plain words, and the person first.
 - When it works on its own, it keeps going, then hands off with one map: what changed, what to review and what's still open.
 
