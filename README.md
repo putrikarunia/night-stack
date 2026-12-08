@@ -34,7 +34,10 @@ Say "night mode on", and your agent works the way I do until you say "night mode
 - It stays in its own frame when several chats share a canvas, and acts on the work in focus when you say "this".
 - It looks at every frame (and key frames of motion) before showing it.
 - Plain words, and the person first.
+- It explains a name the first time it shows up, and marks anything it made up as sample data.
 - When it works on its own, it keeps going, then hands off with one map: what changed, what to review and what's still open.
+
+Say "night-stack" (or "do it end to end") and it runs the whole chain, from a review call to a presented build: **round** → **flow** → build → **verify** → **present**.
 
 ### show-dont-tell
 
@@ -58,6 +61,18 @@ When the work is done, your agent builds one map you can take in, and show to ot
 ![What changed, pinned to the spot](skills/show-dont-tell/references/handoff.png)
 
 App screens are real screenshots, so the map stays light, and the notes stay editable on the canvas. The reply in chat is a few lines: the map, one link per version, the PR, and what to review.
+
+### round
+
+After a review or client call, your agent gathers every piece of feedback into one list: the transcript, screenshots of what was shared on screen, your private notes, and the lists your teammates paste in. Each item gets who asked for it. It keeps a round log, so the next round starts where this one ended, and every version of the flow gets the fix, not just the one that was reviewed.
+
+### flow
+
+For a change that spans a whole flow: start on a clean branch, trace every step and case to where it came from, check the design system before adding a rule, study the options before any code, then build, verify and present.
+
+### verify
+
+Before anything is shown: find every place the pattern occurs, script every path in a real browser from start to end, check the regressions against the main branch first, and report what works, what's broken and what wasn't tested, at a glance.
 
 More skills are on the way.
 

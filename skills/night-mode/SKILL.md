@@ -1,6 +1,6 @@
 ---
 name: night-mode
-description: "Work the way Putri does: show instead of tell, lay out options side by side, keep every version, and hand off with one map. Use when the user says \"night mode\", \"night mode on\" or \"work like Putri\", and keep it on until they say \"night mode off\"."
+description: "Work the way Putri does: show instead of tell, lay out options side by side, keep every version, and hand off with one map. Use when the user says \"night mode\", \"night mode on\" or \"work like Putri\", and keep it on until they say \"night mode off\". \"Night-stack\" runs the whole chain from feedback to a presented build."
 ---
 
 # Night mode
@@ -61,6 +61,12 @@ Every line says what changes for a person before it says how. Use the words peop
 
 Why: the reader may never have seen the thing you built.
 
+## Explain names the first time
+
+A name from a call, a field or an outside service gets a few plain words the first time it shows up, in the chat and on the canvas. Look up a name you don't know before you put it in the product, and mark anything you made up as sample data.
+
+Why: a reader who meets an unexplained name stops understanding the whole section, not just the name.
+
 ## Copy the why, not the look
 
 When you learn from a reference, copy the principle it works by, not its surface. Keep the person's own style.
@@ -76,3 +82,18 @@ When the person leaves you working, for an hour or all night:
 3. When they're back, hand off with one map on the canvas, in the order they'd click through: what changed, pinned to the spot it changed; what to review; what's still open; what you didn't check. Then a short chat reply with a link to the map.
 
 Why: coming back to a wall of text means you don't know where to start.
+
+## Night-stack: the whole chain
+
+When the person says **night-stack** or **do it end to end** while night mode is on, run the whole chain in order. Don't stop after the build.
+
+1. **Every source, one list**: [round](../round/SKILL.md). The transcript, screenshots of what was shared on screen, the person's private notes and the lists teammates paste in, one row per item with who asked.
+2. **Every version**: when feedback lands on one version of a flow, apply it to every version it touches, and mark what one version took from another.
+3. **Trace and design**: [flow](../flow/SKILL.md). Start in a clean worktree, trace every step to its source, check the design system before adding a rule, and study the options before any code.
+4. **Build** on its own branch, and open a PR for a shareable preview.
+5. **Verify**: [verify](../verify/SKILL.md). Script every version from its start to its end in a browser, and measure on the main branch before calling anything a regression.
+6. **Present**: [present](../present/SKILL.md). Always the "what changed" map for the person, with who asked on every change. When they'll show it to others, also the comparison deck.
+
+The habits above stay on the whole time. Multi-step work isn't done until verify and present have both run.
+
+Why: each link in the chain catches what the one before it can't. A build without the sources misses what was asked, and a build without verify and present leaves the person to find the gaps in front of their client.
