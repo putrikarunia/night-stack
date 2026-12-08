@@ -60,6 +60,12 @@ Put the empty map on its own canvas (`Present · <topic> · <date>`), at its fin
 - **App screens are screenshots of the real app.** Use [AppShot](components/AppShot.tsx): a screenshot with each run of its text laid over it as invisible text, so note lines still find their spots. [appshot.mjs](scripts/appshot.mjs) takes the screenshot and writes its text file. Use `canvas_snapshot` (editable layers) only for one screen the person will want to pick apart.
 - **Everything else stays editable on the canvas:** titles, notes, tags, tables, the footer. Never flatten them into a picture.
 - **One shot per idea.** The moment that shows the difference, not every step.
+- **The steps, in order:**
+  1. Take each screen with [appshot.mjs](scripts/appshot.mjs). Use a new id prefix each round so older maps keep their shots.
+  2. Look at every PNG before you use it. Retake any that missed its moment: a message scrolled away, a fade caught halfway, a squeezed layout.
+  3. Copy the PNGs into the project with `project_copy_asset`, and the `.ts` files with `project_copy_file`, so the bytes never pass through the chat.
+  4. Add each id to `appshots/index.ts`.
+  5. Before you write any note, run [check-anchors.py](scripts/check-anchors.py) on the screen texts your notes will point at, and fix every MISS.
 
 Why: a map built from full layer captures gets too heavy to scroll, screenshot or check. Screenshots keep it light, and the invisible text keeps the lines.
 
@@ -71,7 +77,14 @@ Why: a map built from full layer captures gets too heavy to scroll, screenshot o
 2. **How to open it.** The click path as chips, every button in order, and the live preview as its own frame beside the map.
 3. **One section per screen,** in the order a person clicks through: a blue numbered circle, `Screen → what changed there`, then `where you click · /path` in grey. Under it, one row: the notes column (420 wide), the screen box, and [NoteLinks](components/NoteLinks.tsx) last.
 4. **A polish pass shows before and after.** Run the commit from before the polish next to the current one, screenshot the same spot in both, and put them side by side, after on the right with a blue border. One row per fix: the fix in a few words, what it was before, where to find it.
-5. **Footer.** "To review" (blue outline, at most 3 numbered questions) and "Not checked" (`#F5F5F5`).
+5. **Every item from the call,** as a table: `# · What came up · Asked by · What we did · Version · Where`, with Where naming the map sections. Items that didn't change anything still get a row: liked and kept, not ours, logistics.
+6. **Footer.** "To review" (blue outline, at most 3 numbered questions) and "Not checked" (`#F5F5F5`).
+
+**When the feedback covers two versions of a flow,** give each version its own part of the map: a header for A (one version), its sections, then a header for B (the other) with only the places B differs. Say so in B's header.
+
+**Who asked, and from where.** When the feedback came from several people, start each note's grey line with its status, then who asked, then what it was before: `Done · Sam · it said "Schedule payment"`. Under each section, a row of grey chips names everyone who asked, the person's own ideas included. When a change came from the other version, add a light blue chip with its source ("From the stepped version") and start the note with the same words.
+
+Why: the person defends each change in the next review. Who asked and where it came from is the first thing they're asked.
 
 **Notes.** Plain text, no card around it: a title that says what changed for the person, then one grey line. A change reads `Done · what it was before`. A question reads `Open · why it's still open` and draws red and dashed. 3 to 5 notes a screen, ordered top to bottom by where their spot sits, so the lines don't cross.
 
@@ -99,6 +112,8 @@ One section per step, top to bottom, each with:
 4. **Open questions** in a red dashed box under the Why.
 
 Then a table of every item from the calls, in order, and the footer.
+
+**Update the deck, don't rebuild it.** When the product changes after the deck exists, swap the shots that changed and mark each label "updated <date>". The deck stays the one place the team looks.
 
 Why: a client reads this without you. Three plain lines and a why survive that; note cards with dates and codes don't.
 
@@ -149,4 +164,5 @@ Nothing else. No "Here's what I did", no "I can also…". If they need more, it 
 - **States behind clicks:** link to them. Add `?step=` and demo flags to the prototype rather than clicking through in a capture.
 - **NoteLinks measures when it mounts.** After you move a screen into its box, patch the `links` prop (add or remove a trailing space) so it measures again.
 - **Captured sidebars escape their box.** Give the screen box `position: relative` and `isolation: isolate`.
+- **Section screenshots don't draw NoteLinks lines.** Check the lines on a screenshot of the whole map.
 - **Assets have to be copied in.** Screenshots go into the project with `project_copy_asset`, and a file that's already there can't be overwritten: give a new shot a new name.
